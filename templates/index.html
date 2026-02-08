@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPro | Multi-Chart Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(51, 65, 85, 0.3); }
+        .chart-box { height: 400px; width: 100%; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950 px-6 h-16 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-1 rounded-md"><i data-lucide="bar-chart-2" class="text-white w-5 h-5"></i></div>
+                <span class="text-lg font-bold tracking-tighter">STOCK<span class="text-blue-500">PRO</span></span>
+            </div>
+            
+            <div class="relative group">
+                <select id="symbol-select" onchange="window.changeSymbol(this.value)" class="bg-slate-900 border border-slate-700 text-sm font-bold rounded-lg px-4 py-2 appearance-none pr-10 hover:border-blue-500 transition-colors cursor-pointer outline-none">
+                    <option value="HPG" selected>HPG - Hoa Phat Group</option>
+                    <option value="VNM">VNM - Vinamilk</option>
+                    <option value="FPT">FPT - FPT Corp</option>
+                    <option value="VIC">VIC - Vingroup</option>
+                    <option value="MSN">MSN - Masan Group</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-2.5 text-slate-500 pointer-events-none"></i>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="text-right">
+                <div class="text-[10px] text-slate-500 uppercase font-black tracking-widest">Global Vol</div>
+                <div class="font-mono text-blue-400 font-bold" id="total-volume">--</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Multi-Chart Grid -->
+    <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-y-auto">
+        <!-- Chart 1: Candlestick -->
+        <div class="glass rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/30">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Candlestick & Volume</h3>
+                <span id="active-symbol-candle" class="text-sm font-bold text-blue-500">--</span>
+            </div>
+            <div class="p-2 flex-1 relative">
+                <div id="chart-candle" class="chart-box"></div>
+            </div>
+        </div>
+
+        <!-- Chart 2: Area -->
+        <div class="glass rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/30">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Area Analysis</h3>
+                <span id="active-symbol-area" class="text-sm font-bold text-blue-500">--</span>
+            </div>
+            <div class="p-2 flex-1 relative">
+                <div id="chart-area" class="chart-box"></div>
+            </div>
+        </div>
+
+        <!-- Chart 3: Line -->
+        <div class="glass rounded-2xl overflow-hidden flex flex-col lg:col-span-2">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/30">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Trend Line</h3>
+                <span id="active-symbol-line" class="text-sm font-bold text-blue-500">--</span>
+            </div>
+            <div class="p-2 flex-1 relative">
+                <div id="chart-line" class="chart-box"></div>
+            </div>
+        </div>
+
+        <!-- Loader Overlay -->
+        <div id="chart-loader" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex flex-col items-center justify-center hidden z-[100]">
+            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+            <p class="text-slate-400 font-bold">Syncing Multi-Chart Terminal...</p>
+        </div>
+    </main>
+
+    <script>lucide.createIcons();</script>
+    <script src="/static/js/chart.js"></script>
+</body>
+</html>
